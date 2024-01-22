@@ -29,3 +29,8 @@ Toggle those fancy effects at your project settings.
 
 # Limitations
 
+* In Blueprint graph with any kind of viewports but UI-domain material viewports, the dynamic parameters of node material (MousePos, ViewPos, etc) won't update properly. I have no idea why it's happening.
+
+* I was about to implement a gradient effect based on the polar angle of the mouse, but the `Atan2` function does not work with viewports either even if I use custom hlsl. That is to say the material of nodes is lack of completion. You can build your own materials for nodes if you like.
+
+* The plugin introduces `uassets` to the project, which means it won't be compatible with UE 4.x. If you insist, however, creat the same assets with the same directory in 4.x editors, The plugin should work.
