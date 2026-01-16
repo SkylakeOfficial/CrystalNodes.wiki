@@ -29,7 +29,8 @@ Toggle those fancy effects at your project settings.
 
 # Limitations
 
-* In Blueprint graph with any kind of viewports but UI-domain material viewports, the dynamic parameters of node material (MousePos, ViewPos, etc) won't update properly. I have no idea why it's happening.
+* ~~In Blueprint graph with any kind of viewports but UI-domain material viewports, the dynamic parameters of node material (MousePos, ViewPos, etc) won't update properly.~~ The material parameter now updates properly in all windows EXCEPT BP graph that's docked to the main window. 
+Why? Because in this case the graph doesn't access any valid Material Parameter Collection Instance. It always use the default MPC value. We can do nothing but leave it not updated.
 
 * I was about to implement a gradient effect based on the polar angle of the mouse, but the `Atan2` function does not work with viewports either even if I use custom hlsl. That is to say the material of nodes is lack of completion. You can build your own materials for nodes if you like.
 
